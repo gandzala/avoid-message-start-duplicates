@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Test logging: time (no date), level, thread, short class name, message.
+     Our own classes (io.github.gandzala) log in blue, everything else in the default color.
+     %n sits inside %blue(...): logback 1.5.38 prints a %n that follows ")" literally. -->
+<configuration>
+  <property name="LINE" value="%d{HH:mm:ss.SSS} %-5level [%thread] %logger{0} - %msg%n"/>
+
+  <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder>
+      <pattern>${LINE}</pattern>
+    </encoder>
+  </appender>
+
+  <appender name="CONSOLE_COLOR" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder>
+      <pattern>%blue(${LINE})</pattern>
+    </encoder>
+  </appender>
+
+  <logger name="io.github.gandzala" additivity="false">
+    <appender-ref ref="CONSOLE_COLOR"/>
+  </logger>
+
+  <root level="INFO">
+    <appender-ref ref="CONSOLE"/>
+  </root>
+</configuration>
