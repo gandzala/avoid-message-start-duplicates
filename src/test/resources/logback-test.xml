@@ -17,6 +17,11 @@
     </encoder>
   </appender>
 
+  <!-- Container output that CPT streams on docker-java-stream-* threads: errors only.
+       Lifecycle logs (tc.camunda/camunda:<version>) are separate loggers and stay at INFO. -->
+  <logger name="tc.camunda" level="ERROR"/>
+  <logger name="tc.connectors" level="ERROR"/>
+
   <logger name="io.github.gandzala" additivity="false">
     <appender-ref ref="CONSOLE_COLOR"/>
   </logger>
