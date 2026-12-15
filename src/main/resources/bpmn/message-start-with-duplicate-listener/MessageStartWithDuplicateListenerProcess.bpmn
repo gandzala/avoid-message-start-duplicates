@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_MessageStartWithDuplicateListener" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.53.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
+  <bpmn:process id="MessageStartWithDuplicateListenerProcess" name="Message start with duplicate listener" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_MessageStartWithDuplicateListenerReceived" name="Start message received">
+      <bpmn:outgoing>SequenceFlow_ToLogStarted</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_MessageStartWithDuplicateListenerStart" messageRef="Message_MessageStartWithDuplicateListener" />
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="Task_LogStarted" name="Log process started">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="log-process-event" />
+        <zeebe:taskHeaders>
+          <zeebe:header key="event" value="Process started" />
+          <zeebe:header key="logVariables" value="deduplicationKey,duplicateCounter" />
+        </zeebe:taskHeaders>
+      </bpmn:extensionElements>
+      <bpmn:incoming>SequenceFlow_ToLogStarted</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_ToExecutionDurationElapsed</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:intermediateCatchEvent id="Event_ExecutionDurationElapsed" name="Simulate process execution">
+      <bpmn:incoming>SequenceFlow_ToExecutionDurationElapsed</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_ToLogFinished</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="TimerEventDefinition_ExecutionDuration">
+        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">=processExecutionDuration</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:serviceTask id="Task_LogFinished" name="Log process finished">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="log-process-event" />
+        <zeebe:taskHeaders>
+          <zeebe:header key="event" value="Process finished" />
+          <zeebe:header key="logVariables" value="deduplicationKey,duplicateCounter" />
+        </zeebe:taskHeaders>
+      </bpmn:extensionElements>
+      <bpmn:incoming>SequenceFlow_ToLogFinished</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_ToEnd</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="EndEvent_MessageStartWithDuplicateListenerCompleted" name="Process completed">
+      <bpmn:incoming>SequenceFlow_ToEnd</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="SequenceFlow_ToLogStarted" sourceRef="StartEvent_MessageStartWithDuplicateListenerReceived" targetRef="Task_LogStarted" />
+    <bpmn:sequenceFlow id="SequenceFlow_ToExecutionDurationElapsed" sourceRef="Task_LogStarted" targetRef="Event_ExecutionDurationElapsed" />
+    <bpmn:sequenceFlow id="SequenceFlow_ToLogFinished" sourceRef="Event_ExecutionDurationElapsed" targetRef="Task_LogFinished" />
+    <bpmn:sequenceFlow id="SequenceFlow_ToEnd" sourceRef="Task_LogFinished" targetRef="EndEvent_MessageStartWithDuplicateListenerCompleted" />
+    <bpmn:subProcess id="EventSubProcess_DuplicateReceived" name="Duplicate received" triggeredByEvent="true">
+      <bpmn:startEvent id="StartEvent_DuplicateReceived" name="Duplicate message received" isInterrupting="false">
+        <bpmn:extensionElements />
+        <bpmn:outgoing>SequenceFlow_ToLogDuplicate</bpmn:outgoing>
+        <bpmn:messageEventDefinition id="MessageEventDefinition_MessageStartWithDuplicateListenerDuplicate" messageRef="Message_MessageStartWithDuplicateListener" />
+      </bpmn:startEvent>
+      <bpmn:serviceTask id="Task_LogDuplicate" name="Log duplicate message">
+        <bpmn:extensionElements>
+          <zeebe:taskDefinition type="log-process-event" />
+          <zeebe:taskHeaders>
+            <zeebe:header key="event" value="Duplicate message received" />
+            <zeebe:header key="logVariables" value="deduplicationKey,duplicateCounter" />
+          </zeebe:taskHeaders>
+        </bpmn:extensionElements>
+        <bpmn:incoming>SequenceFlow_ToLogDuplicate</bpmn:incoming>
+        <bpmn:outgoing>SequenceFlow_ToDuplicateLogged</bpmn:outgoing>
+      </bpmn:serviceTask>
+      <bpmn:endEvent id="EndEvent_DuplicateLogged" name="Duplicate logged">
+        <bpmn:incoming>SequenceFlow_ToDuplicateLogged</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="SequenceFlow_ToLogDuplicate" sourceRef="StartEvent_DuplicateReceived" targetRef="Task_LogDuplicate" />
+      <bpmn:sequenceFlow id="SequenceFlow_ToDuplicateLogged" sourceRef="Task_LogDuplicate" targetRef="EndEvent_DuplicateLogged" />
+    </bpmn:subProcess>
+  </bpmn:process>
+  <bpmn:message id="Message_MessageStartWithDuplicateListener" name="Msg_MessageStartWithDuplicateListener">
+    <bpmn:extensionElements>
+      <zeebe:subscription correlationKey="=deduplicationKey" />
+    </bpmn:extensionElements>
+  </bpmn:message>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_MessageStartWithDuplicateListener">
+    <bpmndi:BPMNPlane id="BPMNPlane_MessageStartWithDuplicateListener" bpmnElement="MessageStartWithDuplicateListenerProcess">
+      <bpmndi:BPMNShape id="StartEvent_MessageStartWithDuplicateListenerReceived_di" bpmnElement="StartEvent_MessageStartWithDuplicateListenerReceived">
+        <dc:Bounds x="152" y="102" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="131" y="145" width="78" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_LogStarted_di" bpmnElement="Task_LogStarted">
+        <dc:Bounds x="240" y="80" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_ExecutionDurationElapsed_di" bpmnElement="Event_ExecutionDurationElapsed">
+        <dc:Bounds x="392" y="102" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="372" y="145" width="77" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_LogFinished_di" bpmnElement="Task_LogFinished">
+        <dc:Bounds x="480" y="80" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_MessageStartWithDuplicateListenerCompleted_di" bpmnElement="EndEvent_MessageStartWithDuplicateListenerCompleted">
+        <dc:Bounds x="632" y="102" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="606" y="145" width="89" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EventSubProcess_DuplicateReceived_di" bpmnElement="EventSubProcess_DuplicateReceived" isExpanded="true">
+        <dc:Bounds x="200" y="220" width="400" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartEvent_DuplicateReceived_di" bpmnElement="StartEvent_DuplicateReceived">
+        <dc:Bounds x="242" y="282" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="219" y="325" width="83" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_LogDuplicate_di" bpmnElement="Task_LogDuplicate">
+        <dc:Bounds x="350" y="260" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_DuplicateLogged_di" bpmnElement="EndEvent_DuplicateLogged">
+        <dc:Bounds x="522" y="282" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="500" y="325" width="81" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_ToLogDuplicate_di" bpmnElement="SequenceFlow_ToLogDuplicate">
+        <di:waypoint x="278" y="300" />
+        <di:waypoint x="350" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_ToDuplicateLogged_di" bpmnElement="SequenceFlow_ToDuplicateLogged">
+        <di:waypoint x="450" y="300" />
+        <di:waypoint x="522" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_ToLogStarted_di" bpmnElement="SequenceFlow_ToLogStarted">
+        <di:waypoint x="188" y="120" />
+        <di:waypoint x="240" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_ToExecutionDurationElapsed_di" bpmnElement="SequenceFlow_ToExecutionDurationElapsed">
+        <di:waypoint x="340" y="120" />
+        <di:waypoint x="392" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_ToLogFinished_di" bpmnElement="SequenceFlow_ToLogFinished">
+        <di:waypoint x="428" y="120" />
+        <di:waypoint x="480" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_ToEnd_di" bpmnElement="SequenceFlow_ToEnd">
+        <di:waypoint x="580" y="120" />
+        <di:waypoint x="632" y="120" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

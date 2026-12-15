@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_BasicPublicMessageStart" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.53.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
-  <bpmn:process id="BasicPublicMessageStartProcess" name="Basic public message start" isExecutable="true">
-    <bpmn:startEvent id="StartEvent_BasicPublicMessageStartReceived" name="Start message received">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_BasicMessageStart" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.53.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
+  <bpmn:process id="BasicMessageStartProcess" name="Basic message start" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_BasicMessageStartReceived" name="Start message received">
       <bpmn:outgoing>SequenceFlow_ToLogStarted</bpmn:outgoing>
-      <bpmn:messageEventDefinition id="MessageEventDefinition_BasicPublicMessageStart" messageRef="Message_BasicPublicMessageStart" />
+      <bpmn:messageEventDefinition id="MessageEventDefinition_BasicMessageStart" messageRef="Message_BasicMessageStart" />
     </bpmn:startEvent>
     <bpmn:serviceTask id="Task_LogStarted" name="Log process started">
       <bpmn:extensionElements>
@@ -34,18 +34,18 @@
       <bpmn:incoming>SequenceFlow_ToLogFinished</bpmn:incoming>
       <bpmn:outgoing>SequenceFlow_ToEnd</bpmn:outgoing>
     </bpmn:serviceTask>
-    <bpmn:endEvent id="EndEvent_BasicPublicMessageStartCompleted" name="Process completed">
+    <bpmn:endEvent id="EndEvent_BasicMessageStartCompleted" name="Process completed">
       <bpmn:incoming>SequenceFlow_ToEnd</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:sequenceFlow id="SequenceFlow_ToLogStarted" sourceRef="StartEvent_BasicPublicMessageStartReceived" targetRef="Task_LogStarted" />
+    <bpmn:sequenceFlow id="SequenceFlow_ToLogStarted" sourceRef="StartEvent_BasicMessageStartReceived" targetRef="Task_LogStarted" />
     <bpmn:sequenceFlow id="SequenceFlow_ToExecutionDurationElapsed" sourceRef="Task_LogStarted" targetRef="Event_ExecutionDurationElapsed" />
     <bpmn:sequenceFlow id="SequenceFlow_ToLogFinished" sourceRef="Event_ExecutionDurationElapsed" targetRef="Task_LogFinished" />
-    <bpmn:sequenceFlow id="SequenceFlow_ToEnd" sourceRef="Task_LogFinished" targetRef="EndEvent_BasicPublicMessageStartCompleted" />
+    <bpmn:sequenceFlow id="SequenceFlow_ToEnd" sourceRef="Task_LogFinished" targetRef="EndEvent_BasicMessageStartCompleted" />
   </bpmn:process>
-  <bpmn:message id="Message_BasicPublicMessageStart" name="Msg_BasicPublicMessageStart" />
-  <bpmndi:BPMNDiagram id="BPMNDiagram_BasicPublicMessageStart">
-    <bpmndi:BPMNPlane id="BPMNPlane_BasicPublicMessageStart" bpmnElement="BasicPublicMessageStartProcess">
-      <bpmndi:BPMNShape id="StartEvent_BasicPublicMessageStartReceived_di" bpmnElement="StartEvent_BasicPublicMessageStartReceived">
+  <bpmn:message id="Message_BasicMessageStart" name="Msg_BasicMessageStart" />
+  <bpmndi:BPMNDiagram id="BPMNDiagram_BasicMessageStart">
+    <bpmndi:BPMNPlane id="BPMNPlane_BasicMessageStart" bpmnElement="BasicMessageStartProcess">
+      <bpmndi:BPMNShape id="StartEvent_BasicMessageStartReceived_di" bpmnElement="StartEvent_BasicMessageStartReceived">
         <dc:Bounds x="152" y="102" width="36" height="36" />
         <bpmndi:BPMNLabel>
           <dc:Bounds x="131" y="145" width="78" height="27" />
@@ -63,7 +63,7 @@
       <bpmndi:BPMNShape id="Task_LogFinished_di" bpmnElement="Task_LogFinished">
         <dc:Bounds x="480" y="80" width="100" height="80" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="EndEvent_BasicPublicMessageStartCompleted_di" bpmnElement="EndEvent_BasicPublicMessageStartCompleted">
+      <bpmndi:BPMNShape id="EndEvent_BasicMessageStartCompleted_di" bpmnElement="EndEvent_BasicMessageStartCompleted">
         <dc:Bounds x="632" y="102" width="36" height="36" />
         <bpmndi:BPMNLabel>
           <dc:Bounds x="606" y="145" width="89" height="14" />
