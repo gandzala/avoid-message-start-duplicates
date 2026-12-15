@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "camunda-docs": {
+      "type": "http",
+      "url": "https://camunda-docs.mcp.kapa.ai"
+    },
+    "camunda": {
+      "type": "http",
+      "url": "http://localhost:8080/mcp/cluster"
+    }
+  }
+}

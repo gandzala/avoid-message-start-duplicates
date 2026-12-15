@@ -1,0 +1,35 @@
+{
+  "enabledPlugins": {
+    "camunda-skills@camunda-skills": true
+  },
+  "extraKnownMarketplaces": {
+    "camunda-skills": {
+      "source": {
+        "source": "github",
+        "repo": "camunda/skills"
+      }
+    }
+  },
+  "permissions": {
+    "allow": [
+      "Bash(./mvnw verify:*)",
+      "Bash(./mvnw test:*)",
+      "Bash(./mvnw -q:*)",
+      "Bash(c8ctl get:*)",
+      "Bash(c8ctl list:*)",
+      "Bash(c8ctl search:*)",
+      "mcp__camunda-docs__search_camunda_knowledge_sources",
+      "Bash(c8ctl bpmn lint:*)",
+      "Bash(c8ctl bpmn format:*)",
+      "Bash(c8ctl feel evaluate:*)",
+      "Bash(c8ctl cluster status:*)"
+    ],
+    "ask": [
+      "Bash(c8ctl deploy:*)",
+      "Bash(c8ctl create:*)",
+      "Bash(c8ctl cancel:*)",
+      "Bash(git push:*)",
+      "Bash(c8ctl complete:*)"
+    ]
+  }
+}
