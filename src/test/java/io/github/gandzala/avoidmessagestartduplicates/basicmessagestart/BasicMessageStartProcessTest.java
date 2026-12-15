@@ -28,11 +28,7 @@ import org.springframework.boot.test.context.SpringBootTest;
  * Sends the same start message several times, 2s apart in real time, and counts the process
  * instances it starts.
  */
-@SpringBootTest(
-    properties = {
-      "camunda.client.worker.override.log-process-event.enabled=true",
-      "camunda.process-test.camunda-env-vars.CAMUNDA_PROCESSING_ENGINE_MESSAGES_TTLCHECKERINTERVAL=PT0.5S"
-    })
+@SpringBootTest(properties = "camunda.client.worker.override.log-process-event.enabled=true")
 @CamundaSpringProcessTest
 class BasicMessageStartProcessTest {
 
@@ -53,8 +49,9 @@ class BasicMessageStartProcessTest {
    * deduplicates. See https://docs.camunda.io/docs/components/concepts/messages/#message-uniqueness
    *
    * <p>An expired message leaves the buffer only when the broker's message TTL checker runs, every
-   * minute by default, and keeps blocking its message ID until then. The test runs the checker
-   * every 500 ms so that the buffer window matches the TTL closely.
+   * minute by default, and keeps blocking its message ID until then. The shared test runtime runs
+   * the checker every 500 ms (src/test/resources/application.properties) so that the buffer window
+   * matches the TTL closely.
    */
   @Test
   void shouldStartTwoInstancesForFourDuplicatePublishedMessages() throws InterruptedException {
